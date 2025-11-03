@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Método de Euler Mejorado</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../scripts/metodo.css">
+  <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.10.0/math.min.js"></script>
+  <!-- Carga de MathJax para mostrar fórmulas matemáticas -->
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+
+<body class="metodo-body">
+  <!-- =============================== -->
+  <!-- HEADER (igual que en inicio) -->
+  <!-- =============================== -->
+  <header class="inicio-header">
+    <h1>Trastornados de Fourier</h1>
+    <nav>
+      <a href="../inicio.html" class="btn-nav">Inicio</a>
+      <a href="metodo.html" class="btn-nav">Método de Euler</a>
+    </nav>
+  </header>
+
+  <!-- =============================== -->
+  <!-- CONTENIDO PRINCIPAL -->
+  <!-- =============================== -->
+  <main>
+    <h1>Método de Euler Mejorado</h1>
+    <p class="subtitulo">Ingresá la ecuación diferencial y las condiciones iniciales para comparar la aproximación con la solución exacta.</p>
+
+    <div class="panel">
+      <h2>Configuración del problema</h2>
+
+      <!-- Ejercicio precargado -->
+      <div class="fila">
+<!-- =============================== -->
+<!-- SELECTOR DE EJERCICIOS PRECARGADOS -->
+<!-- =============================== -->
+<div class="form-group text-center" style="margin-top: 10px;">
+  <label for="selectEjemplo">Ejercicio precargado:</label>
+<select id="selectEjemplo">
+  <option value="">-- Seleccionar ejercicio precargado --</option>
+  <option value="a">(a) y' = 2xy , y(1)=1</option>
+  <option value="b">(b) y' = (x + y - 1)² , y(0)=2</option>
+  <option value="c">(c) y' = x + y² , y(0)=0</option>
+  <option value="e">(e) y' = -t*y + 4t/y , y(0)=1</option>
+  <option value="f">(f) y' = y - x² + 1 , y(0)=0.5</option>
+  <option value="g">(g) y' = 3x² , y(0)=1</option>
+  <option value="h">(h) y' = y , y(0)=1</option>
+</select>
+
+</div>
+
+      </div>
+
+      <!-- Ecuación diferencial -->
+      <div class="fila">
+        <label for="funcion">f(x, y) =</label>
+        <input type="text" id="funcion" placeholder="Ej: (x + y - 1)^2">
+      </div>
+
+      <!-- Condiciones iniciales -->
+      <div class="fila-doble">
+        <div class="subcampo">
+          <label for="x0">x₀ =</label>
+          <input type="number" id="x0" step="any">
+        </div>
+        <div class="subcampo">
+          <label for="y0">y₀ =</label>
+          <input type="number" id="y0" step="any">
+        </div>
+      </div>
+
+      <!-- Parámetros -->
+      <div class="fila-doble">
+        <div class="subcampo">
+          <label for="h">h =</label>
+          <input type="number" id="h" step="any">
+        </div>
+        <div class="subcampo">
+          <label for="xfinal">x final =</label>
+          <input type="number" id="xfinal" step="any">
+        </div>
+      </div>
+
+      <!-- Botonera -->
+      <div class="botonera">
+        <button id="btnCalcular">Calcular</button>
+        <button type="button" class="btn-checkbox" id="btnEulerSimple">
+  <input type="checkbox" id="chkEulerSimple">
+  <span>Mostrar Euler Simple</span>
+</button>
+
+      </div>
+    </div>
+
+    <!-- TABLA RESULTADOS -->
+    <div class="tabla-container" id="tablaResultados" style="display: none;">
+      <h3>Resultados del método</h3>
+      <table id="tablaDatos">
+        <thead>
+          <tr>
+            <th>Iteración</th>
+            <th>x</th>
+            <th>y (Euler Mejorado)</th>
+            <th>y (Sol. Exacta)</th>
+            <th>y (Euler Simple)</th>
+            <th>Error</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- GRÁFICO -->
+    <div id="chart"></div>
+    <p class="hint"></p>
+
+    <!-- ===== BOTÓN PASO A PASO + MODAL ===== -->
+<div class="pasoapaso-container">
+  <button id="btnPasoAPaso">Ver paso a paso de las soluciones</button>
+</div>
+
+<div id="modalPaso" class="modal-paso" aria-hidden="true">
+  <div class="modal-paso__dialog" role="dialog" aria-modal="true" aria-labelledby="modalPasoTitulo">
+    <button class="modal-paso__close" id="modalPasoClose" aria-label="Cerrar">×</button>
+    <h3 id="modalPasoTitulo">Paso a paso del cálculo</h3>
+    <div id="pasoContenido" class="pasoapaso-content">
+      <!-- Se llena por JS -->
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <!-- =============================== -->
+  <!-- FOOTER (igual que en inicio) -->
+  <!-- =============================== -->
+<footer class="inicio-footer">
+  <p>© 2025 Trastornados de Fourier | UTN - FRLP</p>
+</footer>
+
+  <script src="../scripts/funcionesMetodo.js"></script>
+</body>
+</html>
